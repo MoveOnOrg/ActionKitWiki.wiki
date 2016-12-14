@@ -10,3 +10,9 @@ from core_action join core_donationattemptlog
 on core_action.id = core_donationattemptlog.action_id
 order by 1
 ```
+
+### Reversing fraudulent donations via API
+
+You can reverse donations via the REST API using a POST:
+
+POST `/rest/v1/order/:id/reverse/`
