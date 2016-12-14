@@ -1,0 +1,1 @@
+All survey submissions must have an email address associated with them because email is a unique, non-nullable key in the AK schema. If you need to create a survey form that doesn't require real email input, you can generate a fake (blah@example.com) email address per submission.
