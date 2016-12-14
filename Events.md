@@ -5,6 +5,8 @@ The From: lines on event mailings come from several different places:
 * Emails between hosts and attendees use the sender's email address for reply-to, and from: is the User-Generated Emails From Address configured for your instance here: /dash/config/.
 
 `{{ event.creator.name }}` will include the event host's creator's name in an event mailing template.
+
+Templates for event mailings are set when the corresponding event creation page is created. Subsequent edits to the template will not show up in mailings sent from existing event pages.
  
 ###Templates
 Campaign dashboard and event list are not editable templates.
