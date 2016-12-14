@@ -1,0 +1,3 @@
+User locations are geocoded and stored in `core_location`. Accuracy of core_location lat/long varies depending on quality and precision of the information used to geocode.
+
+Campaign radius targeting in mailings uses (as far as I can tell) core_location. It is possible for users to have a core_location entry but have some part of their address be blank, so be sure to include checks for address elements (like zip) in mailings that use campaign radius targeting and that include user address information via snippet or merge query.
