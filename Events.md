@@ -11,3 +11,8 @@ Templates for event mailings are set when the corresponding event creation page 
 
 `{{ event.creator.name }}` will include the event host's creator's name in an event mailing template.
  
+###Date/Time
+
+When an event is created or changed, the event timezone is determined based on the location of the venue. The event timezone is then only used to check whether an event is in the past. AK doesn't take the timezone of hosts or attendees into account.
+
+Date recognition (see datepicker.html template) is pretty rigid, with _date, _time, _ampm fields all required. The parts are concatenated then run through python's strptime with the format "%m/%d/%Y %I:%M %p". %I is the limiting formatter, as it only accepts a 12-hour format.
