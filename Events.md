@@ -9,7 +9,8 @@ Campaign dashboard and event list are not editable templates.
 
 Templates for event mailings are set when the corresponding event creation page is created. Subsequent edits to the template will not show up in mailings sent from existing event pages.
 
-`{{ event.creator.name }}` will include the event host's creator's name in an event mailing template.
+`{{ event.creator.name }}` will include the event host's/creator's name in an event mailing template.
+There is currently no way to include the sender's name in the event email body unless the sender is the host.
  
 ###Date/Time
 
