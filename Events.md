@@ -1,0 +1,1 @@
+Campaign dashboard and event list are not editable templates.
