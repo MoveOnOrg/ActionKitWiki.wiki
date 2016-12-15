@@ -26,3 +26,11 @@ You can get at query args by accessing the 'request' object's GET dict.
 
 (on /me/update/?blarg=yes)
 blarg is {{ request.GET.blarg }} => blarg is yes
+
+### Doing a/b/c splits with modulo: examples 
+
+2-way split: {% if user.id|mod:5233|mod:2 == 0 %} {% else %} {% endif %}
+
+Multi-way split--in this case 5 way: {% if user.id|mod:613|mod:5 == 0 %} {% elif user.id|mod:613|mod:5 == 1 %} {% elif user.id|mod:613|mod:5 == 2 %} {% elif user.id|mod:613|mod:5 == 3 %} {% else %}
+
+
