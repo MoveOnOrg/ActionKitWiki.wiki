@@ -8,3 +8,7 @@ AK staff have to add new merchant account options (e.g. to import check donation
 ActionKit currently uses the fraud detection system MaxMind to detect and prevent fraudulent txns. MaxMind looks at a bunch of signals, including: Distance between your IP address and your billing address, Distance between where your card was issued and your IP address (rarely a factor for US donors), User-Agent header, Accept-Language header
 
 You can look at transaction attempts and associated maxmind scores in core_donationattemptlog
+
+### Donation reversal
+
+User's can't reverse their own donations, but a staff user can reverse in the admin UI, and developers can make an XML-RPC call to Order.reverse()
