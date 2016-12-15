@@ -18,3 +18,25 @@ User's can't reverse their own donations, but a staff user can reverse in the ad
 When you update a recurring donation through an ‘update recurring donation’ page, a core_transaction record with type = ‘recurring_order_update’ is logged, and that an action is also logged for that page_id. Is there a way to tie them together, so you can see which updates are happening through which page? There's no action_id in core_transactions, and it only ties to the original creation action through core_order.
 
 No, there's nothing explicit linking the action to the transaction, and a 'good enough' workaround is to try matching core_transaction and core_order on timestamp for now. 
+
+### Splitting out candidate donation amounts from order totals
+
+The candidates and amounts are in order_details, the same way that products would be. 
+
+Snippet example to get candidate amounts:
+
+{% for detail in action.order.order_details %}
+{{ detail.candidate.name }} - ${{ detail.amount }}
+{% endfor %}
+
+How do I get the non-candidate amount into a snippet? Not in order.amount as you might expect- you have to use a report. 
+
+If you create a query report named something like order_other_amount containing SQL along the following lines...
+select core_order.total - sum( core_order_detail.amount ) 
+from core_order 
+join core_order_detail on core_order.id = core_order_detail.order_id 
+where core_order.id = {{ order_id }}
+
+... then you can embed the results into your thanks page template with the report tag.
+{% report 'order_other_amount' with order.id as order_id %}
+
