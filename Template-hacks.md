@@ -15,3 +15,14 @@ use it to determine if a hosting deadline has passed
 ... normal form ...
 {% endif %}
 ```
+
+###What template am I?
+
+Use the {{ filename }} snippet to determine which template is getting rendered. for example 'user_update.html'
+
+###Page args?
+
+You can get at query args by accessing the 'request' object's GET dict.
+
+(on /me/update/?blarg=yes)
+blarg is {{ request.GET.blarg }} => blarg is yes
