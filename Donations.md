@@ -12,3 +12,9 @@ You can look at transaction attempts and associated maxmind scores in core_donat
 ### Donation reversal
 
 User's can't reverse their own donations, but a staff user can reverse in the admin UI, and developers can make an XML-RPC call to Order.reverse()
+
+### matching core_transaction to core_order
+
+When you update a recurring donation through an ‘update recurring donation’ page, a core_transaction record with type = ‘recurring_order_update’ is logged, and that an action is also logged for that page_id. Is there a way to tie them together, so you can see which updates are happening through which page? There's no action_id in core_transactions, and it only ties to the original creation action through core_order.
+
+No, there's nothing explicit linking the action to the transaction, and a 'good enough' workaround is to try matching core_transaction and core_order on timestamp for now. 
