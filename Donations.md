@@ -40,3 +40,9 @@ where core_order.id = {{ order_id }}
 ... then you can embed the results into your thanks page template with the report tag.
 {% report 'order_other_amount' with order.id as order_id %}
 
+### Recurring donation tracking
+
+Say a member has a failed recurring payment on 1/3, we email them on 1/5, and they update their payment information on 1/7. Is there a marker in the data that they have successfully updated? Specifically, is a core_transaction record created immediately, or does it not show up until the next billing cycle on 2/3? Does it behave the same for both Braintree and PFP billers? 
+
+When a user updates their recurring donation, a recurring donation update action is immediately recorded and a transaction of type recurring_order_update is also created.
+
