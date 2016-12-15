@@ -17,3 +17,10 @@ The jobs currently run daily, no earlier than 0830 UTC. The exact time of the ru
 
 ### Login token api through rest?
 the XML RPC api makes it possible to get a login token: https://act.moveon.org/docs/manual/api/index.html?highlight=login%20token%20api but you have to actually send them to /login and pass the actual target through as the next param: https://act.moveon.org/login/?next=/your/actionkit/next/page/&i=al.1454438152.86400.33000002.sTVGsr&l=1  Right now xmlrpc requests require a super-user.
+
+### Tracking unsubscribes
+What's the best way to query unsubscribes in actionkit for synchronization purposes? Check out core_subscriptionhistory and 
+core_unsubscrbeaction and core_subscriptionchangetype
+
+If the user asks to unsub from lists they were already unsubbed from, an action in core_unsubscrbeaction is recorded, but not a core_subscriptionhistory When we don't make a subscription history record, it's because we really didn't unsubscribe anyone. Same goes for subscription requests to lists the user is already subscribed to.
+
