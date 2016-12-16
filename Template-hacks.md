@@ -20,7 +20,7 @@ use it to determine if a hosting deadline has passed
 
 Use the `{{ filename }}` snippet to determine which template is getting rendered. for example 'user_update.html'
 
-### Page args?
+### Query string page arguments
 
 You can get at query args by accessing the 'request' object's GET dict.
 
