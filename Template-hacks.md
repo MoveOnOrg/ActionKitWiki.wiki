@@ -16,21 +16,23 @@ use it to determine if a hosting deadline has passed
 {% endif %}
 ```
 
-###What template am I?
+### What template am I?
 
-Use the {{ filename }} snippet to determine which template is getting rendered. for example 'user_update.html'
+Use the `{{ filename }}` snippet to determine which template is getting rendered. for example 'user_update.html'
 
-###Page args?
+### Page args?
 
 You can get at query args by accessing the 'request' object's GET dict.
 
 (on /me/update/?blarg=yes)
-blarg is {{ request.GET.blarg }} => blarg is yes
+blarg is `{{ request.GET.blarg }}` => blarg is yes
 
 ### Doing a/b/c splits with modulo: examples 
 
-2-way split: {% if user.id|mod:5233|mod:2 == 0 %} {% else %} {% endif %}
+2-way split: `{% if user.id|mod:5233|mod:2 == 0 %} {% else %} {% endif %}`
 
-Multi-way split--in this case 5 way: {% if user.id|mod:613|mod:5 == 0 %} {% elif user.id|mod:613|mod:5 == 1 %} {% elif user.id|mod:613|mod:5 == 2 %} {% elif user.id|mod:613|mod:5 == 3 %} {% else %}
+Multi-way split--in this case 5 way: `{% if user.id|mod:613|mod:5 == 0 %} {% elif user.id|mod:613|mod:5 == 1 %} {% elif user.id|mod:613|mod:5 == 2 %} {% elif user.id|mod:613|mod:5 == 3 %} {% else %}`
 
+### Including template snippets from variables
 
+If you have a large block of template code you'd like to make a little more readable while editing a mailing, you can drop the template code in a mailing field and include it like this: `{% include_tmpl custom_fields.name_of_your_field %}`
