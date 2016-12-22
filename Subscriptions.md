@@ -1,0 +1,1 @@
+# [Adding users to multiple lists at once or giving them a choice of lists](https://act.moveon.org/docs/manual/developer/customizing_pages.html#adding-users-to-multiple-lists)
