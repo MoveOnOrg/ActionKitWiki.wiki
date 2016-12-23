@@ -46,3 +46,6 @@ Say a member has a failed recurring payment on 1/3, we email them on 1/5, and th
 
 When a user updates their recurring donation, a recurring donation update action is immediately recorded and a transaction of type recurring_order_update is also created.
 
+### Donation "Other" amount in confirmation email
+
+Use `{{ order.other_amount }}` to get the "Other" amount in a confirmation email.
