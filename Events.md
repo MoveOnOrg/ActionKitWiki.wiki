@@ -20,4 +20,7 @@ Date recognition (see datepicker.html template) is pretty rigid, with _date, _ti
 
 ### Invitation form (template)
 
-akid, url, and form_name fields need to be added to the https://act.moveon.org/docs/manual/developer/templates.html?highlight=template#event-invite form immediately before submit (via JS) rather than on page load (in the template) bc AK supports hosting those pages outside of an actionkit server and has to be able to populate those fields if someone chooses to host a page externally.  
+akid, url, and form_name fields need to be added to the https://act.moveon.org/docs/manual/developer/templates.html?highlight=template#event-invite form immediately before submit (via JS) rather than on page load (in the template) bc AK supports hosting those pages outside of an actionkit server and has to be able to populate those fields if someone chooses to host a page externally.
+
+### Bulk imports
+By API only. See [https://github.com/boldprogressives/actionkit-csv-events](https://github.com/boldprogressives/actionkit-csv-events)
