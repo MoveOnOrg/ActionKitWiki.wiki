@@ -17,3 +17,7 @@ There is currently no way to include the sender's name in the event email body u
 When an event is created or changed, the event timezone is determined based on the location of the venue. The event timezone is then only used to check whether an event is in the past. AK doesn't take the timezone of hosts or attendees into account.
 
 Date recognition (see datepicker.html template) is pretty rigid, with _date, _time, _ampm fields all required. The parts are concatenated then run through python's strptime with the format "%m/%d/%Y %I:%M %p". %I is the limiting formatter, as it only accepts a 12-hour format.
+
+### Invitation form (template)
+
+akid, url, and form_name fields need to be added to the https://act.moveon.org/docs/manual/developer/templates.html?highlight=template#event-invite form immediately before submit (via JS) rather than on page load (in the template) bc AK supports hosting those pages outside of an actionkit server and has to be able to populate those fields if someone chooses to host a page externally.  
