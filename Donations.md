@@ -1,7 +1,7 @@
 ### Manual import from CSV
-Core_order_account field is automatically set to "import". You can add a header named donation_payment_account to associate imported donations with a specific entity.
+`core_order_account` field is automatically set to "import". You can add a header named donation_payment_account to associate imported donations with a specific entity.
 
-AK staff have to add new merchant account options (e.g. to import check donations that aren't processed through your credit card payment processor).
+ActionKit staff have to add new merchant account options (e.g. to import check donations that aren't processed through your credit card payment processor).
 
 ### Debugging fraud attempts
 
@@ -11,13 +11,13 @@ You can look at transaction attempts and associated maxmind scores in core_donat
 
 ### Donation reversal
 
-User's can't reverse their own donations, but a staff user can reverse in the admin UI, and developers can make an XML-RPC call to Order.reverse()
+User's can't reverse their own donations, but a staff user can reverse in the admin UI, and developers can make an XML-RPC call to `Order.reverse()`
 
 ### matching core_transaction to core_order
 
-When you update a recurring donation through an ‘update recurring donation’ page, a core_transaction record with type = ‘recurring_order_update’ is logged, and that an action is also logged for that page_id. Is there a way to tie them together, so you can see which updates are happening through which page? There's no action_id in core_transactions, and it only ties to the original creation action through core_order.
+When you update a recurring donation through an ‘update recurring donation’ page, a `core_transaction` record with `type = ‘recurring_order_update’` is logged, and that an action is also logged for that page_id. Is there a way to tie them together, so you can see which updates are happening through which page? There's no `action_id` in `core_transactions`, and it only ties to the original creation action through `core_order`.
 
-No, there's nothing explicit linking the action to the transaction, and a 'good enough' workaround is to try matching core_transaction and core_order on timestamp for now. 
+No, there's nothing explicit linking the action to the transaction, and a 'good enough' workaround is to try matching `core_transaction` and `core_order` on timestamp for now. 
 
 ### Splitting out candidate donation amounts from order totals
 
@@ -25,26 +25,28 @@ The candidates and amounts are in order_details, the same way that products woul
 
 Snippet example to get candidate amounts:
 
-{% for detail in action.order.order_details %}
-{{ detail.candidate.name }} - ${{ detail.amount }}
-{% endfor %}
+    {% for detail in action.order.order_details %}
+    {{ detail.candidate.name }} - ${{ detail.amount }}
+    {% endfor %}
 
-How do I get the non-candidate amount into a snippet? Not in order.amount as you might expect- you have to use a report. 
+How do I get the non-candidate amount into a snippet? Not in `order.amount` as you might expect - you have to use a report. 
 
 If you create a query report named something like order_other_amount containing SQL along the following lines...
-select core_order.total - sum( core_order_detail.amount ) 
-from core_order 
-join core_order_detail on core_order.id = core_order_detail.order_id 
-where core_order.id = {{ order_id }}
+
+    select core_order.total - sum( core_order_detail.amount ) 
+    from core_order 
+    join core_order_detail on core_order.id = core_order_detail.order_id 
+    where core_order.id = {{ order_id }}
 
 ... then you can embed the results into your thanks page template with the report tag.
-{% report 'order_other_amount' with order.id as order_id %}
+
+`{% report 'order_other_amount' with order.id as order_id %}`
 
 ### Recurring donation tracking
 
 Say a member has a failed recurring payment on 1/3, we email them on 1/5, and they update their payment information on 1/7. Is there a marker in the data that they have successfully updated? Specifically, is a core_transaction record created immediately, or does it not show up until the next billing cycle on 2/3? Does it behave the same for both Braintree and PFP billers? 
 
-When a user updates their recurring donation, a recurring donation update action is immediately recorded and a transaction of type recurring_order_update is also created.
+When a user updates their recurring donation, a recurring donation update action is immediately recorded and a transaction of type `recurring_order_update` is also created.
 
 ### Donation "Other" amount in confirmation email
 
