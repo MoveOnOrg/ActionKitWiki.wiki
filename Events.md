@@ -4,6 +4,10 @@ The From: lines on event mailings come from several different places:
 * When an admin emails a host, the email uses the from-line of the event signup page.
 * Emails between hosts and attendees use the sender's email address for reply-to, and from: is the User-Generated Emails From Address configured for your instance here: /dash/config/.
 
+### Cancel, delete, hide
+
+`Make private` removes the event from public listing without sending a notification; hosts and attendees can still use tools. `Cancel` sends a notification email. `Delete` also sends a notification email but it is logged with a different status and can only be done by an admin.
+
 ###Templates
 Campaign dashboard and event list are not editable templates.
 
