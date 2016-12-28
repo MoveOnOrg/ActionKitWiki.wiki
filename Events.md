@@ -26,6 +26,7 @@ akid, url, and form_name fields need to be added to the https://act.moveon.org/d
 
 attendees count: `{{ event.attendee_signups|length }}`
 hosts count: `{{ event.hosts|length }}`
+event rsvp total on the event host dashboard page includes hosts AND attendees
 
 ### Bulk imports
 By API only. See [https://github.com/boldprogressives/actionkit-csv-events](https://github.com/boldprogressives/actionkit-csv-events)
