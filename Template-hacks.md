@@ -33,6 +33,13 @@ blarg is `{{ request.GET.blarg }}` => blarg is yes
 
 Multi-way split--in this case 5 way: `{% if user.id|mod:613|mod:5 == 0 %} {% elif user.id|mod:613|mod:5 == 1 %} {% elif user.id|mod:613|mod:5 == 2 %} {% elif user.id|mod:613|mod:5 == 3 %} {% else %}`
 
+Consult analytics team for a largish prime to use in the first modulo.
+
 ### Including template snippets from variables
 
 If you have a large block of template code you'd like to make a little more readable while editing a mailing, you can drop the template code in a mailing field and include it like this: `{% include_tmpl custom_fields.name_of_your_field %}`
+
+### User form custom classes
+When user_form.html includes fields via ﻿⁠⁠⁠⁠{{ field.input_tag }}﻿⁠⁠⁠⁠, you need to use a custom HTML field if you want any control over the HTML that's output.
+
+
