@@ -24,6 +24,8 @@ Example snippets that will display the 3 closest events to user within a campaig
 <strong><a href="http://act.moveon.org/event/{{ page_name }}/{{ event.id }}/signup/?no_redirect=1">Sign me up!</a></strong></blockquote>
 {% endfor %}{% endwithevents %}```
 
+Can also sub `user as nearby_user` instead of `user.zip as zip` - though not sure what diff that makes.
+
 `{{ event.creator.name }}` will include the event host's/creator's name in an event mailing template.
 There is currently no way to include the sender's name in the event email body unless the sender is the host.
 
