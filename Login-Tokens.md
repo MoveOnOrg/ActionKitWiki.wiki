@@ -1,1 +1,3 @@
 Login tokens can be used to bypass the ActionKit login screen and authenticate a user entirely by URL query parameter. The URLs look like `http://example.org/login/?next=/me/&i={token}&l=1`. Tokens can be generated [via XML-RPC API](https://roboticdogs.actionkit.com/docs/manual/api/login_token.html) with variable lifespans (up to 30 days (up to 30 days, default 1 day), or [via the login_string mailing tag](https://roboticdogs.actionkit.com/docs/manual/guide/customtags.html#login-string) with a 30 day lifespan.
+
+[How ActionKit generates hashes/login tokens](http://docs.actionkit.com/docs/manual/developer/hashing.html)
