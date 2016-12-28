@@ -42,4 +42,9 @@ If you have a large block of template code you'd like to make a little more read
 ### User form custom classes
 When user_form.html includes fields via ﻿⁠⁠⁠⁠{{ field.input_tag }}﻿⁠⁠⁠⁠, you need to use a custom HTML field if you want any control over the HTML that's output.
 
+### Sortin'
+
+E.g. sorting a dictionary of events in a mailing template:
+`{% for event in events|dictsort:'starts_at' %} ... {% endfor %}`
+
 
