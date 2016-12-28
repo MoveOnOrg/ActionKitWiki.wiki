@@ -44,4 +44,5 @@ event rsvp total on the event host dashboard page includes hosts AND attendees
 By API only. See [https://github.com/boldprogressives/actionkit-csv-events](https://github.com/boldprogressives/actionkit-csv-events)
 
 ### Event search
-Default event search pages work with zip as well as with city, state
+Default event search pages work with zip as well as with city, state.
+[This](https://roboticdogs.actionkit.com/docs/manual/api/events.html#public-search) is the closest thing we have to a public event search API.
