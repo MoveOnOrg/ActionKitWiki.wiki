@@ -15,6 +15,10 @@ Templates for event mailings are set when the corresponding event creation page 
 
 `{{ event.creator.name }}` will include the event host's/creator's name in an event mailing template.
 There is currently no way to include the sender's name in the event email body unless the sender is the host.
+
+⁠⁠⁠⁠`{{ event.custom_fields.[custom_field_name] }}` gets the contents of a custom eventfield﻿⁠⁠⁠⁠
+
+See below for snippets that work on host pages only
  
 ###Date/Time
 
