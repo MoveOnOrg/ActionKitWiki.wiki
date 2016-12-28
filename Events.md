@@ -7,6 +7,7 @@ The From: lines on event mailings come from several different places:
 ### Cancel, delete, hide
 
 `Make private` removes the event from public listing without sending a notification; hosts and attendees can still use tools. `Cancel` sends a notification email. `Delete` also sends a notification email but it is logged with a different status and can only be done by an admin.
+Cancelled events cannot be restored (except maybe by API? haven't tried it yet)
 
 ###Templates
 Campaign dashboard and event list are not editable templates.
