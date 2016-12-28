@@ -2,3 +2,5 @@
 
 * POSTing an action to /rest/v1/action/ for an unsubbed user re-subscribes them and sends them an after-action email on that action too unless you [suppress those side effects with parameters](https://act.moveon.org/docs/manual/api/rest/actionprocessing.html#parameters)
 
+* Custom unsub pages that let users unsub from specific lists are possible. See [https://act.moveon.org/docs/manual/guide/pages.html](https://act.moveon.org/docs/manual/guide/pages.html)
+
