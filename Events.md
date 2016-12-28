@@ -10,16 +10,26 @@ The From: lines on event mailings come from several different places:
 Cancelled events cannot be restored (except maybe by API? haven't tried it yet)
 
 ###Templates
+See also [Template hacks](https://github.com/MoveOnOrg/ActionKitWiki/wiki/Template-hacks).
+
 Campaign dashboard and event list are not editable templates.
 
 Templates for event mailings are set when the corresponding event creation page is created. Subsequent edits to the template will not show up in mailings sent from existing event pages.
+
+Example snippets that will display the 3 closest events to user within a campaign and within a 40 mile radius, ordered by start date:
+```{% withevents with user.zip as zip 'campaign-name' as campaign 40 as radius 3 as limit %}{% requires_value events %}{% for event in events|dictsort:'starts_at' %}
+<blockquote><strong>{{ event.title }}</strong><br /> 
+{{ event.starts_at }}<br /> {{ event.venue }}<br /> 
+{{ event.city }}, {{ event.state }}<br /> 
+<strong><a href="http://act.moveon.org/event/{{ page_name }}/{{ event.id }}/signup/?no_redirect=1">Sign me up!</a></strong></blockquote>
+{% endfor %}{% endwithevents %}```
 
 `{{ event.creator.name }}` will include the event host's/creator's name in an event mailing template.
 There is currently no way to include the sender's name in the event email body unless the sender is the host.
 
 ⁠⁠⁠⁠`{{ event.custom_fields.[custom_field_name] }}` gets the contents of a custom eventfield﻿⁠⁠⁠⁠
 
-See below for snippets that work on host pages only
+See below for snippets that work on host pages only.
  
 ###Date/Time
 
