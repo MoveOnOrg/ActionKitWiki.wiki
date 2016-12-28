@@ -5,5 +5,7 @@
 ### events
 Currently available by API only. See [https://github.com/boldprogressives/actionkit-csv-events](https://github.com/boldprogressives/actionkit-csv-events)
 
+### surveys
+nope you can't import actions that make it look as if users had filled out a survey
 
 
