@@ -4,3 +4,5 @@
 
 * Custom unsub pages that let users unsub from specific lists are possible. See [https://act.moveon.org/docs/manual/guide/pages.html](https://act.moveon.org/docs/manual/guide/pages.html)
 
+* [This](https://roboticdogs.actionkit.com/docs/manual/api/events.html#public-search) is the closest thing we currently have to a public event search API
+
