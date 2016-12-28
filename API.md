@@ -9,7 +9,7 @@ sending and tracking actions at /act/ with cross-domain ajax:
 * underneath, it's using http://act.moveon.org/samples/widget.js
 * and what widget.js is doing is a JSONP post: it creates a script tag like `﻿⁠⁠⁠⁠<script src="//act.moveon.org/act?page=usda&email=randall@wawd.com&callback=receivedWidgetResponse">﻿⁠⁠⁠⁠` that has the user's submissions in the query string, and ﻿⁠⁠⁠⁠callback=receivedWidgetResponse﻿⁠⁠⁠⁠ means that the script will call ﻿⁠⁠⁠⁠`receivedWidgetResponse({"result":"success"})﻿⁠⁠⁠⁠` or ﻿⁠⁠⁠⁠`receivedWidgetResponse({"result":"error", errors:["ZIP is required"]})﻿⁠⁠⁠⁠`. widget.js has artisanal small-batch handwritten code for each step of JSONP (making the script tag, etc.), but you can do it more succinctly with recent versions of jQuery: search for 'jsonp' at http://api.jquery.com/jquery.ajax/
  api.jquery.com
-
+* See also [https://act.moveon.org/docs/manual/api/rest/actionprocessing.html](https://act.moveon.org/docs/manual/api/rest/actionprocessing.html)
 
 ### events
 
