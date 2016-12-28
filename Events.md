@@ -28,5 +28,9 @@ attendees count: `{{ event.attendee_signups|length }}`
 hosts count: `{{ event.hosts|length }}`
 event rsvp total on the event host dashboard page includes hosts AND attendees
 
+### Host login and act as host
+
+"Act as host" is intended for use only by staff users of AK. There is no system to manage non-staff users' passwords. Confusingly, clicking that link if you don't have a staff account will ask you to login as a non-staff user but the link ultimately doesn't let you act as host.
+
 ### Bulk imports
 By API only. See [https://github.com/boldprogressives/actionkit-csv-events](https://github.com/boldprogressives/actionkit-csv-events)
