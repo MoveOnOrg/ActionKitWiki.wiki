@@ -28,12 +28,13 @@ You can get at query args by accessing the 'request' object's GET dict.
 blarg is `{{ request.GET.blarg }}` => blarg is yes
 
 ### Doing a/b/c splits with modulo: examples 
+First include in the template, if not already there `{% load actionkit_tags %}` (this is true for mailings/mailing templates, too)
 
 2-way split: `{% if user.id|mod:5233|mod:2 == 0 %} {% else %} {% endif %}`
 
 Multi-way split--in this case 5 way: `{% if user.id|mod:613|mod:5 == 0 %} {% elif user.id|mod:613|mod:5 == 1 %} {% elif user.id|mod:613|mod:5 == 2 %} {% elif user.id|mod:613|mod:5 == 3 %} {% else %}`
 
-Consult analytics team for a largish prime to use in the first modulo.
+Consult your analytics team for a largish prime to use in the first modulo -- the important thing is that it does not intersect current ongoing tests.
 
 ### Including template snippets from variables
 
