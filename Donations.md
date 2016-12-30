@@ -9,7 +9,7 @@ ActionKit currently uses the fraud detection system MaxMind to detect and preven
 
 You can look at transaction attempts and associated maxmind scores in core_donationattemptlog
 
-See more details at [Credit Card Fraud issues]
+See more details at [[Credit Card Fraud issues]]
 
 ### Donation reversal
 
