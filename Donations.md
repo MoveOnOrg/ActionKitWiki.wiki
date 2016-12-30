@@ -9,6 +9,8 @@ ActionKit currently uses the fraud detection system MaxMind to detect and preven
 
 You can look at transaction attempts and associated maxmind scores in core_donationattemptlog
 
+See more details at [Credit Card Fraud issues]
+
 ### Donation reversal
 
 User's can't reverse their own donations, but a staff user can reverse in the admin UI, and developers can make an XML-RPC call to `Order.reverse()`
@@ -51,3 +53,16 @@ When a user updates their recurring donation, a recurring donation update action
 ### Donation "Other" amount in confirmation email
 
 Use `{{ order.other_amount }}` to get the "Other" amount in a confirmation email.
+
+## Tracking Admin updates
+
+Recurring donations which are cancelled via the admin will have a core_orderrecurring.status of "canceled_by_admin". Unfortunately, there is not a specific admin user associated with those changes.
+
+Changes to the amount or billing information of a card made through the admin are typically processed as actions on the page named "admin_update_recurring" (id 11).
+
+There is also a more general change log for the AK admin, but it only covers some types of changes. Here's a sample query against the tables involved:
+
+```
+select action_time, username, concat(app_label, '_', model) as type, object_id, object_repr, change_message from django_admin_log dal join auth_user au on ( dal.user_id = au.id ) left join django_content_type dct on ( dal.content_type_id = dct.id ) order by dal.id desc limit 100; )
+```
+
