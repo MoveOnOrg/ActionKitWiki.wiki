@@ -48,4 +48,10 @@ When user_form.html includes fields via ﻿⁠⁠⁠⁠{{ field.input_tag }}﻿�
 E.g. sorting a dictionary of events in a mailing template:
 `{% for event in events|dictsort:'starts_at' %} ... {% endfor %}`
 
+### Rolling your own Tell-a-friend form (TAF)
+
+The form requires name="taf" on the form, which then runs some JS on submit to add a bunch of input values to the form: akid, referring_akid, form_name, url, and js. If you do your own form, you probably  need to add those inputs to it.
+
+
+
 
