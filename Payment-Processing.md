@@ -1,4 +1,4 @@
-==Retrying Payments during processing
+## Retrying Payments during processing
 
 There are two methods for doing retries, Braintree's and ActionKit's.
 
