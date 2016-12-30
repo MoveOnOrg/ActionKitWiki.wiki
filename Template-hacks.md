@@ -52,6 +52,8 @@ E.g. sorting a dictionary of events in a mailing template:
 
 The form requires name="taf" on the form, which then runs some JS on submit to add a bunch of input values to the form: akid, referring_akid, form_name, url, and js. If you do your own form, you probably  need to add those inputs to it.
 
+## Template tools
 
+You can develop and test your templates locally with [Actionkit Templates](https://github.com/MoveOnOrg/actionkit-templates) developed by MoveOn
 
 
