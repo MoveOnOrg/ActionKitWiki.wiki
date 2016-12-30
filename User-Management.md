@@ -24,3 +24,7 @@ core_unsubscrbeaction and core_subscriptionchangetype
 
 If the user asks to unsub from lists they were already unsubbed from, an action in core_unsubscrbeaction is recorded, but not a core_subscriptionhistory When we don't make a subscription history record, it's because we really didn't unsubscribe anyone. Same goes for subscription requests to lists the user is already subscribed to.
 
+### Workaround for email being a required user field (SMS/Social)
+
+For receiving members without an email (e.g. for sms subscriptions or social logins), a workaround is to set the email (in a hidden field) to `SOMETHING@example.com` while making sure that SOMETHING is unique to the user.  When doing so, it's also important to add the hidden field `<input type="hidden" name="suppress_subscribe" value="1" />` so that Actionkit does not subscribe the fake email to any actual list.
+
