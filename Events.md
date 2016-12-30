@@ -17,12 +17,14 @@ Campaign dashboard and event list are not editable templates.
 Templates for event mailings are set when the corresponding event creation page is created. Subsequent edits to the template will not show up in mailings sent from existing event pages.
 
 Example snippets that will display the 3 closest events to user within a campaign and within a 40 mile radius, ordered by start date:
+
 ```{% withevents with user.zip as zip 'campaign-name' as campaign 40 as radius 3 as limit %}{% requires_value events %}{% for event in events|dictsort:'starts_at' %}
 <blockquote><strong>{{ event.title }}</strong><br /> 
 {{ event.starts_at }}<br /> {{ event.venue }}<br /> 
 {{ event.city }}, {{ event.state }}<br /> 
 <strong><a href="http://act.moveon.org/event/{{ page_name }}/{{ event.id }}/signup/?no_redirect=1">Sign me up!</a></strong></blockquote>
-{% endfor %}{% endwithevents %}```
+{% endfor %}{% endwithevents %}
+```
 
 Can also sub `user as nearby_user` instead of `user.zip as zip` - though not sure what diff that makes.
 
