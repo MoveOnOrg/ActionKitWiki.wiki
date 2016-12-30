@@ -54,7 +54,7 @@ When a user updates their recurring donation, a recurring donation update action
 
 Use `{{ order.other_amount }}` to get the "Other" amount in a confirmation email.
 
-## Tracking Admin updates
+### Tracking Admin updates
 
 Recurring donations which are cancelled via the admin will have a core_orderrecurring.status of "canceled_by_admin". Unfortunately, there is not a specific admin user associated with those changes.
 
@@ -66,3 +66,6 @@ There is also a more general change log for the AK admin, but it only covers som
 select action_time, username, concat(app_label, '_', model) as type, object_id, object_repr, change_message from django_admin_log dal join auth_user au on ( dal.user_id = au.id ) left join django_content_type dct on ( dal.content_type_id = dct.id ) order by dal.id desc limit 100; )
 ```
 
+# Required fields for donations
+
+billing address and city are required for donations without a payment hash.
