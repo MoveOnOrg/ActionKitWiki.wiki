@@ -19,7 +19,7 @@ Templates for event mailings are set when the corresponding event creation page 
 Example snippets that will display the 3 closest events to user within a campaign and within a 40 mile radius, ordered by start date:
 
 ```
-{% withevents with user.zip as zip 'campaign-name' as campaign 40 as radius 3 as limit %}{% requires_value events %}{% for event in events|dictsort:'starts_at' %}
+{% withevents with user as nearby_user 'campaign-name' as campaign 40 as radius 3 as limit %}{% requires_value events %}{% for event in events|dictsort:'starts_at' %}
 <blockquote><strong>{{ event.title }}</strong><br /> 
 {{ event.starts_at }}<br /> {{ event.venue }}<br /> 
 {{ event.city }}, {{ event.state }}<br /> 
@@ -27,7 +27,9 @@ Example snippets that will display the 3 closest events to user within a campaig
 {% endfor %}{% endwithevents %}
 ```
 
-Can also sub `user as nearby_user` instead of `user.zip as zip` - though not sure what diff that makes.
+You can also replace `user.zip as zip` instead of `user as nearby_user`.  When you use `{% withevents with user.zip as zip %}` you're using zip codes for the radius search on the content. So he recommends that you use `{% withevents with user as nearby_user %}` in order to have the content also use location codes for the radius search, and therefore better match the targeting.
+
+`{% requires_value events %}` is important to prefix any `{% for event in events ... %}` otherwise people will be sent emails even if they have no events to list.
 
 `{{ event.creator.name }}` will include the event host's/creator's name in an event mailing template.
 There is currently no way to include the sender's name in the event email body unless the sender is the host.
