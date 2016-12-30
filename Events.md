@@ -18,7 +18,8 @@ Templates for event mailings are set when the corresponding event creation page 
 
 Example snippets that will display the 3 closest events to user within a campaign and within a 40 mile radius, ordered by start date:
 
-```{% withevents with user.zip as zip 'campaign-name' as campaign 40 as radius 3 as limit %}{% requires_value events %}{% for event in events|dictsort:'starts_at' %}
+```
+{% withevents with user.zip as zip 'campaign-name' as campaign 40 as radius 3 as limit %}{% requires_value events %}{% for event in events|dictsort:'starts_at' %}
 <blockquote><strong>{{ event.title }}</strong><br /> 
 {{ event.starts_at }}<br /> {{ event.venue }}<br /> 
 {{ event.city }}, {{ event.state }}<br /> 
