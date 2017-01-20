@@ -1,6 +1,6 @@
 ### actions
 * can be imported using the import UI
-* cannot be associated with an existing page
+* cannot be associated with an existing page if imported using UI
 * Can use custom action fields with header "action_foo" for an action field named foo
 
 ### events
