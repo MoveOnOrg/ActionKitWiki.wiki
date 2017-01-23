@@ -64,3 +64,7 @@ By API only. See [https://github.com/boldprogressives/actionkit-csv-events](http
 ### Event search
 Default event search pages work with zip as well as with city, state.
 [This](https://roboticdogs.actionkit.com/docs/manual/api/events.html#public-search) is the closest thing we have to a public event search API.
+
+### Emails
+
+AK does not store the contents of emails sent by event hosts.
