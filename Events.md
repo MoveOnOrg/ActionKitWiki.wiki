@@ -67,4 +67,8 @@ Default event search pages work with zip as well as with city, state.
 
 ### Emails
 
-AK does not store the contents of emails sent by event hosts.
+AK does not store the contents of emails sent by event hosts. Unsubscribed members still receive transaction mailings such as event RSVP confirmations and messages to attendees from hosts.
+
+### Social share meta image and text / Open Graph / Twitter cards
+
+These aren't built into the events UI. Add them to your event templates with custom fields.
