@@ -14,3 +14,6 @@ sending and tracking actions at /act/ with cross-domain ajax:
 ### events
 
 It is possible to POST the same event ID and field name combination to /rest/v1/eventfield/ multiple times. It will create multiple event field records with the same name for the same event. Must GET and then DELETE previous records to enforce uniqueness. If you have the custom field ID already, then use PUT.
+
+Delete events with CURL:
+`curl -X PATCH -d '{"status" : "deleted"}' -H 'Content-Type: application/json' -u 'user:pwd' https://act.moveon.org/rest/v1/event/<event-id>/`
