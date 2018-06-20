@@ -10,10 +10,10 @@ To upload shape files, there are some undocumented requirements
 
 ## Tools for validation
 
-* GeoJSONLint.com
+* [GeoJSONLint.com](GeoJSONLint.com)
 * GeoJSON.io
 * mapshaper.org
-* http://prj2epsg.org/search
+* [http://prj2epsg.org/search](http://prj2epsg.org/search)
 
 ## Tools for conversion
 
