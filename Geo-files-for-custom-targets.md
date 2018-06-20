@@ -1,4 +1,6 @@
-To upload shape files, there are some undocumented requirements
+To upload shape files, there are some undocumented requirements.
+
+Upload with Chrome browser in ActionKit.
 
 ## Important requirements
 
