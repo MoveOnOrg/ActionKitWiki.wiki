@@ -13,8 +13,8 @@ Upload with Chrome browser in ActionKit.
 ## Tools for validation
 
 * [GeoJSONLint.com](http://GeoJSONLint.com)
-* GeoJSON.io
-* mapshaper.org
+* [GeoJSON.io](http://GeoJSON.io)
+* [mapshaper.org](http://mapshaper.org)
 * [http://prj2epsg.org/search](http://prj2epsg.org/search)
 
 ## Tools for conversion
