@@ -12,13 +12,14 @@ Upload with Chrome browser in ActionKit.
 
 ## Tools for validation
 
-* [GeoJSONLint.com](http://GeoJSONLint.com)
+* [GeoJSONLint.com](http://GeoJSONLint.com) - sometimes throws errors in GeoJSON that ActionKit accepts.
 * [GeoJSON.io](http://GeoJSON.io)
 * [mapshaper.org](http://mapshaper.org)
 * [http://prj2epsg.org/search](http://prj2epsg.org/search)
 
 ## Tools for conversion
 
+* [2geojson.com](http://2geojson.com/) - can convert format and SRS online, and preview on a map with field name displayed.
 * ogr2ogr: a commandline tool to convert from different geometries, etc
 
 Example:
