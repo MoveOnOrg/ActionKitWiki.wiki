@@ -5,7 +5,7 @@ Upload with Chrome browser in ActionKit.
 ## Important requirements
 
 * Aim for GeoJSON format, when possible
-* The 'name' field must be a string -- not an integer
+* The values in the 'name' field must be a string -- not an integer
 * SRS should be EPSG:4326 (SRS="Spatial Reference System")
 * Geometry type should be MULTIPOLYGON (the issue is actually mixing types, but forcing this solves it)
 * Target info should be properties in lowercase for 'first', 'last', and 'email'
