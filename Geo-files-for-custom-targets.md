@@ -20,6 +20,7 @@ Upload with Chrome browser in ActionKit.
 ## Tools for conversion
 
 * [2geojson.com](http://2geojson.com/) - can convert format and SRS online, and preview on a map with field name displayed.
+* [togeojson](https://mapbox.github.io/togeojson/) - can convert from KML to GeoJSON
 * ogr2ogr: a commandline tool to convert from different geometries, etc
 
 Example:
