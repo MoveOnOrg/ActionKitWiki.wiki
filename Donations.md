@@ -1,3 +1,41 @@
+### Useful template tags with donor stats
+
+{{ user.stats.highest_previous_contribution }} -- one-time donations only
+{{ user.stats.second_highest_previous_contribution }} -- one-time donations only
+{{ user.stats.donated_avg_once_exclude }} -- one-time donations only
+{{ user.stats.most_recent_donation_exclude }} -- one-time donations only
+
+{{ user.stats.most_recent_donation.amount }} -- most recent one time order
+{{ user.stats.most_recent_donation_all.amount }} -- most recent, one time or recurring transaction
+{{ user.stats.most_recent_recurring.amount }} -- most recently created recurring donation profile
+{{ user.stats.most_recent_recurring_transaction.amount }} -- most recently charged recurring transaction
+
+{{ user.stats.donated }} -- count of all donations / transactions
+{{ user.stats.donated_once }} -- count of one time donations only
+{{ user.stats.donated_recur }} -- count of recurring transactions only
+the next four are past recurring transaction counts based on billing period:
+{{ user.stats.donated_weekly }}
+{{ user.stats.donated_monthly }} -- if you only have monthly recurring donations this would equal donated_recur
+{{ user.stats.donated_quarterly }}
+{{ user.stats.donated_yearly }}
+
+{{ user.stats.donated_amt }} -- sum of all donations and transactions
+{{ user.stats.donated_amt_once }} -- sum of one time donations only
+{{ user.stats.donated_amt_recur }} -- sum of recurring transactions only
+the next four are the sum of past recurring transactions restricted to specific billing periods:
+{{ user.stats.donated_amt_weekly }}
+{{ user.stats.donated_amt_monthly }}
+{{ user.stats.donated_amt_quarterly }}
+{{ user.stats.donated_amt_yearly }}
+These last seven are average amounts, not summed amounts:
+{{ user.stats.donated_avg }}
+{{ user.stats.donated_avg_once }}
+{{ user.stats.donated_avg_recur }}
+{{ user.stats.donated_avg_weekly }}
+{{ user.stats.donated_avg_monthly }}
+{{ user.stats.donated_avg_quarterly }}
+{{ user.stats.donated_avg_yearly }}
+
 ### Manual import from CSV
 `core_order_account` field is automatically set to "import". You can add a header named donation_payment_account to associate imported donations with a specific entity.
 
